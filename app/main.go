@@ -18,5 +18,10 @@ func main() {
 	if err == nil{
 		fmt.Println(command[:len(command)-1] + ": command not found")
 	}
-	
+	reader := bufio.NewReader(os.Stdin)
+	for {
+  		if err == nil{
+		fmt.Println(command[:len(command)-1] + ": command not found")
+		}
+	}
 }
