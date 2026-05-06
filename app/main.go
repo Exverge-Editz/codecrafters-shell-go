@@ -15,7 +15,7 @@ func main() {
 
 	// Captures the user's command in the "command" variable
 	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
-	if err == nill{
+	if err == nil{
 		fmt.Println(command[:len(command)-1] + ": command not found")
 	}
 	
