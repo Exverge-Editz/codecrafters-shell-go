@@ -20,7 +20,6 @@ func main() {
 		if err == nil && command != "exit\n" {
 			fmt.Println(command[:len(command)-1] + ": command not found")
 		} else if err == nil && command == "exit\n" {
-			fmt.Println("Exiting...")
 			break
 		}
 	}
