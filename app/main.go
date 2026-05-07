@@ -17,7 +17,7 @@ func main() {
 		fmt.Print("$ ")
 		// Captures the user's command in the "command" variable
 		command, err := reader.ReadString('\n')
-		if err == nil & command != `exit\n` {
+		if err == nil && command != `exit\n` {
 			fmt.Println(command[:len(command)-1] + ": command not found")
 		} else if command == `exit\n` {
 			fmt.Println("Exiting...")
