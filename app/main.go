@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"bufio"
 	"os"
+	"strings"
 )
 
 // Ensures gofmt doesn't remove the "fmt" import in stage 1 (feel free to remove this!)
@@ -21,7 +22,7 @@ func main() {
 		if err == nil {
 			if command == "exit\n" {
 				break
-			}else if command.hasPrefix("echo ") {
+			}else if strings.HasPrefix(command, "echo ") {
 				fmt.Println(command[5 : len(command)-1])
 			} else {
 				fmt.Println(command[:len(command)-1] + ": command not found")
