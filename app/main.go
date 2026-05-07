@@ -17,10 +17,15 @@ func main() {
 		fmt.Print("$ ")
 		// Captures the user's command in the "command" variable
 		command, err := reader.ReadString('\n')
-		if err == nil && command != "exit\n" {
-			fmt.Println(command[:len(command)-1] + ": command not found")
-		} else if err == nil && command == "exit\n" {
-			break
+
+		if err == nil {
+			if command == "exit\n" {
+				break
+			}else if command.hasPrefix("echo ") {
+				fmt.Println(command[5 : len(command)-1])
+			} else {
+				fmt.Println(command[:len(command)-1] + ": command not found")
+			}
 		}
 	}
 }
