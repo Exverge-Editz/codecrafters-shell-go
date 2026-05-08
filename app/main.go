@@ -31,11 +31,13 @@ func main() {
 			}else if strings.HasPrefix(command, "echo ") {
 				fmt.Println(command[5 : len(command)-1])
 			}else if strings.HasPrefix(command, "type "){
-				i, ok := builtin_m[command[:len(command)-1]]
+				args := strings.TrimPrefix(command, "type ")
+				cmdToCheck := args[:len(args)-1]
+				i, ok := builtin_m[command[5:len(command)-1]]
 				if i == true{
-					fmt.Println(ok, `is a shell builtin`)
+					fmt.Println(command[5:len(command)-1], `is a shell builtin`)
 				}else{
-					fmt.Println(command[:len(command)-1], `: command not found`)
+					fmt.Println(command[5:len(command)-1], `: not found`)
 				}
 			}else {
 				fmt.Println(command[:len(command)-1] + ": command not found")
