@@ -32,9 +32,9 @@ func main() {
 				fmt.Println(command[5 : len(command)-1])
 			}else if strings.HasPrefix(command, "type "){
 				if builtin_m[command[5:len(command)-1]] == true{
-					fmt.Println(command[5:len(command)-1]+ "is a shell builtin`")
+					fmt.Println(command[5:len(command)-1]+ " is a shell builtin`")
 				}else{
-					fmt.Println(command[5:len(command)-1]+ ": not found")
+					fmt.Println(command[5:len(command)-1]+ " not found")
 				}
 			}else {
 				fmt.Println(command[:len(command)-1] + ": command not found")
