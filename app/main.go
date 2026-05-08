@@ -35,9 +35,9 @@ func main() {
 				cmdToCheck := args[:len(args)-1]
 				i, ok := builtin_m[command[5:len(command)-1]]
 				if i == true{
-					fmt.Println(command[5:len(command)-1], `is a shell builtin`)
+					fmt.Println(command[5:len(command)-1]+ `is a shell builtin`)
 				}else{
-					fmt.Println(command[5:len(command)-1], `: not found`)
+					fmt.Println(command[5:len(command)-1]+ `: not found`)
 				}
 			}else {
 				fmt.Println(command[:len(command)-1] + ": command not found")
