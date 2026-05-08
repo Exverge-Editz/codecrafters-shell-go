@@ -21,7 +21,7 @@ func main() {
 
 	for {
 		fmt.Print("$ ")
-		// Captures the user's command in the "command" variable
+
 		command, err := reader.ReadString('\n')
 
 		if err == nil {
