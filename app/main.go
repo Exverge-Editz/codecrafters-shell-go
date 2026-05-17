@@ -45,7 +45,7 @@ func main() {
 						}
 					}
 					if !found {
-						fmt.Println(command[5:len(command)-1] + ": command not found")
+						fmt.Println(command[5:len(command)-1] + ": not found")
 					}
 				}
 			} else {
