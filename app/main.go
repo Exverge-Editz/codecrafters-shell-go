@@ -38,10 +38,13 @@ func main() {
 					paths := filepath.SplitList(path)
 					found := false
 					for _, p := range paths {
-						if _, err := os.Stat(filepath.Join(p, command[5:len(command)-1])); err == nil {
-							fmt.Println(command[5:len(command)-1] + " is " + filepath.Join(p, command[5:len(command)-1]))
-							found = true
-							break
+						info, err := os.Stat(filepath.Join(p, command[5:len(command)-1]))
+						if err == nil {
+							if info.Mode().Perm()&0111 != 0 {
+								fmt.Println(command[5:len(command)-1] + " is " + filepath.Join(p, command[5:len(command)-1]))
+								found = true
+								break
+							}
 						}
 					}
 					if !found {
