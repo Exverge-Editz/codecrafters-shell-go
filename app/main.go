@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -33,7 +34,19 @@ func main() {
 				if builtin_m[command[5:len(command)-1]] == true {
 					fmt.Println(command[5:len(command)-1] + " is a shell builtin")
 				} else {
-					fmt.Println(command[5:len(command)-1] + " not found")
+					path := os.Getenv("PATH")
+					paths := filepath.SplitList(path)
+					found := false
+					for _, p := range paths {
+						if _, err := os.Stat(filepath.Join(p, command[5:len(command)-1])); err == nil {
+							fmt.Println(command[5:len(command)-1] + " is " + filepath.Join(p, command[5:len(command)-1]))
+							found = true
+							break
+						}
+					}
+					if !found {
+						fmt.Println(command[5:len(command)-1] + ": command not found")
+					}
 				}
 			} else {
 				fmt.Println(command[:len(command)-1] + ": command not found")
